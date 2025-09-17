@@ -97,3 +97,8 @@ export interface DeleteConfirmationProps {
   onConfirm: () => void;
   chatName: string;
 }
+
+export interface LoginFormProps {
+  className?: string;
+  onLogin: (username: string, password: string) => void;
+}

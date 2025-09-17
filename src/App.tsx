@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import ChatArea from './components/ChatArea';
 import MessageInput from './components/MessageInput';
 import Footer from './components/Footer';
 import { Message, Chat } from './types';
+import LoginPage from './pages/login';
 
 function App(): JSX.Element {
   const [darkMode, setDarkMode] = useState<boolean>(false);
@@ -81,53 +83,63 @@ function App(): JSX.Element {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col ${darkMode ? 'dark bg-[#212121]' : 'bg-gray-50'}`}>
-      {/* Header Fixo */}
-      <div className="fixed top-0 left-0 right-0 z-20">
-        <Header 
-          darkMode={darkMode} 
-          toggleDarkMode={toggleDarkMode} 
-          toggleSidebar={toggleSidebar} 
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/"
+          element={
+            <div className={`min-h-screen flex flex-col ${darkMode ? 'dark bg-[#212121]' : 'bg-gray-50'}`}>
+              {/* Header Fixo */}
+              <div className="fixed top-0 left-0 right-0 z-20">
+                <Header 
+                  darkMode={darkMode} 
+                  toggleDarkMode={toggleDarkMode} 
+                  toggleSidebar={toggleSidebar} 
+                />
+              </div>
+
+              {/* Conteúdo Principal */}
+              <div className="flex flex-1 overflow-hidden pt-16 w-full" style={{paddingBottom: '60px'}}>
+                {/* Sidebar */}
+                <div className={`h-[calc(100vh-124px)] flex-shrink-0 ${sidebarCollapsed ? 'w-16' : 'w-64'} transition-all duration-300 ease-in-out`}>
+                  <Sidebar 
+                    darkMode={darkMode}
+                    collapsed={sidebarCollapsed} 
+                    toggleSidebar={toggleSidebar}
+                    chats={chats}
+                    activeChat={activeChat}
+                    onSelectChat={selectChat}
+                    onDeleteChat={handleDeleteChat}
+                  />
+                </div>
+
+                {/* Área de Chat */}
+                <div className="flex-1 flex flex-col h-[calc(100vh-124px)] w-0">
+                  <div className="flex-1 overflow-y-auto w-full" style={{borderBottom: '2px solid transparent'}}>
+                    <ChatArea 
+                      messages={messages} 
+                      darkMode={darkMode} 
+                    />
+                  </div>
+                  <div className="w-full border-t border-gray-200 dark:border-[#404040]">
+                    <MessageInput 
+                      onSendMessage={sendMessage} 
+                      darkMode={darkMode} 
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Fixo */}
+              <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-auto">
+                <Footer darkMode={darkMode} />
+              </footer>
+            </div>
+          }
         />
-      </div>
-
-      {/* Conteúdo Principal */}
-      <div className="flex flex-1 overflow-hidden pt-16 w-full" style={{paddingBottom: '60px'}}>
-        {/* Sidebar */}
-        <div className={`h-[calc(100vh-124px)] flex-shrink-0 ${sidebarCollapsed ? 'w-16' : 'w-64'} transition-all duration-300 ease-in-out`}>
-          <Sidebar 
-            darkMode={darkMode}
-            collapsed={sidebarCollapsed} 
-            toggleSidebar={toggleSidebar}
-            chats={chats}
-            activeChat={activeChat}
-            onSelectChat={selectChat}
-            onDeleteChat={handleDeleteChat}
-          />
-        </div>
-
-        {/* Área de Chat */}
-        <div className="flex-1 flex flex-col h-[calc(100vh-124px)] w-0">
-          <div className="flex-1 overflow-y-auto w-full" style={{borderBottom: '2px solid transparent'}}>
-            <ChatArea 
-              messages={messages} 
-              darkMode={darkMode} 
-            />
-          </div>
-          <div className="w-full border-t border-gray-200 dark:border-[#404040]">
-            <MessageInput 
-              onSendMessage={sendMessage} 
-              darkMode={darkMode} 
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Footer Fixo */}
-      <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-auto">
-        <Footer darkMode={darkMode} />
-      </footer>
-    </div>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

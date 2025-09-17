@@ -1,7 +1,8 @@
 'use client'
 
-import App from '../src/App'
+import App from '../src/App'  
+import LoginPage from '../src/pages/login'
 
 export default function Home() {
-  return <App />
+  return <LoginPage></LoginPage>
 }
